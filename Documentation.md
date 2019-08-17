@@ -218,11 +218,11 @@ $db->debug();
 
 **$db->select** -- select a new database to work with
 
-**$db->get_col-info** -- get information about one or all columns such as column name or type
+**$db->get_col_info** -- get information about one or all columns such as column name or type
 
-**$db->hide-errors** -- turn **ezsql** error output to browser off
+**$db->hide_errors** -- turn **ezsql** error output to browser off
 
-**$db->show-errors** -- turn **ezsql** error output to browser on
+**$db->show_errors** -- turn **ezsql** error output to browser on
 
 **$db->escape** -- Format a string correctly to stop accidental mal formed queries under all PHP conditions
 
@@ -591,7 +591,7 @@ $db->debug – print last sql query and returned results (if any)
 
 **Description**
 
-Note: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to work
+_Note: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to echo out on the page
 
 **$db->debug**(void)
 
@@ -632,6 +632,7 @@ $db->vardump($users);
 ```
 
 ### $db->get_col
+---
 
 $db->get_col – get one column from query (or previously cached results) based on column offset
 
@@ -667,14 +668,14 @@ foreach ( $db->get_col(null, $last-col-num) as $last-col )
 }
 ```
 
-### $db->get_col-info
+### $db->get_col_info
 ---
 
 $db->get_col-info - get information about one or all columns such as column name or type
 
 **Description**
 
-**$db->get_col-info**(string info-type[, int column offset])
+**$db->get_col_info**(string info-type[, int column offset])
 
 **$db->get_col-info**()returns meta information about one or all columns such as column name or type. If no information type is supplied then the default information type of **name** is used. If no column offset is supplied then a one dimensional array is returned with the information type for ‘all columns’. For access to the full meta information for all columns you can use the cached variable $db->col-info
 
@@ -760,15 +761,15 @@ $users = $db->get_results(“SELECT id, name, email FROM users”);
 ### $db->hide-errors
 ---
 
-$db->hide-errors – turn **ezsql** error output to browser off
+$db->hide_errors – turn **ezsql** error output to browser off
 
 **Description**
 
-**$db->hide-errors**( void )
+**$db->hide_errors**( void )
 
-**$db->hide-errors**() stops error output from being printed to the web client. If you would like to stop error output but still be able to trap errors for debugging or for your own error output function you can make use of the global error array $EZSQL-ERROR.
+**$db->hide_errors**() stops error output from being printed to the web client. If you would like to stop error output but still be able to trap errors for debugging or for your own error output function you can make use of the global error array $EZSQL-ERROR.
 
-**_Note:_** _If there were no errors then the global error array $EZSQL-ERROR will evaluate to false. If there were one or more errors then it will have  the following structure. Errors are added to the array in order of being called._
+**_Note:_** _If there were no errors then the global error array $EZSQL-ERROR will evaluate to false. If there were one or more errors then it will have the following structure. Errors are added to the array in order of being called._
 
 $EZSQL-ERROR[0] = Array
 (
@@ -792,7 +793,7 @@ ___Example 1___
 
 ```php
  // Using a custom error function
-$db->hide-errors();
+$db->hide_errors();
 
 // Make a silly query that will produce an error
 $db->query(“INSERT INTO my-table A BAD QUERY THAT GENERATES AN ERROR”);
