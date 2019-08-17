@@ -1,7 +1,7 @@
 Overview
 ===
 
-__ezsql__
+__About ezsql__
 -----
 
 Is a library/widget that makes it very fast and easy for you to use database(s) within your **PHP** scripts, supporting ( **_MySQL_** / **_PostgreSQL_** / **_Microsoft SQL Server_** / **_SQLite3_**), and the **_PDO_** equivalents.
@@ -14,119 +14,6 @@ Is a library/widget that makes it very fast and easy for you to use database(s) 
 - It is a small class and will not add very much overhead to your website.
 
 **_Note:_** _It is assumed that you are familiar with PHP, basic Database concepts and basic SQL constructs._
-
-Quick Examples
----
-
-Note: In all these examples no other code is required other than including:
-
-either
-
-    require 'ez_sql_loader.php';
-
-or
-
-    // composer is required for version 4
-    require 'vendor/autoload.php';
-
-___Example 1___
-
-```php
-// Select multiple records from the database and print them out..
-$users = $db->get_results("SELECT name, email FROM users");
-foreach ( $users as $user )
-{
- // Access data using object syntax
- echo $user->name;
- echo $user->email;
-}
-```
-
-___Example 2___
-
-```php
-// Get one row from the database and print it out..
-$user = $db->get_row("SELECT name,email FROM users WHERE id = 2");
-
-echo $user->name;
-echo $user->email;
-```
-
-___Example 3___
-
-```php
-// Get one variable from the database and print it out..
-$var = $db->get_var("SELECT count(\*) FROM users");
-
-echo $var;
-```
-
-___Example 4___
-
-```php
-// Insert into the database
-$db->query("INSERT INTO users (id, name, email) VALUES (NULL,'justin','jv@foo.com')");
-```
-
-___Example 5___
-
-```php
-// Update the database
-$db->query("UPDATE users SET name = 'Justin' WHERE id = 2)");
-```
-
-___Example 6___
-
-```php
-// Display last query and all associated results
-$db->debug();
-```
-
-___Example 7___
-
-```php
-// Display the structure and contents of any result(s) .. or any variable
-$results = $db->get_results("SELECT name, email FROM users");
-
-$db->varDump($results);
-```
-
-___Example 8___
-
-```php
-// Get 'one column' (based on column index) and print it out..
-$names = $db->get_col("SELECT name,email FROM users", 0)
-
-foreach ( $names as $name ) 
-{
- echo $name;
-}
-```
-
-___Example 9___
-
-```php
-// Same as above ‘but quicker’
-foreach ( $db->get_col("SELECT name,email FROM users", 0) as $name )
-{
- echo $name;
-}
-```
-
-___Example 10___
-
-```php
-// Map out the full schema of any given database and print it out..
-$db->select("my_database");
-
-foreach ( $db->get_col("SHOW TABLES",0) as $table-name )
-{
- $db->debug();
- $db->get_results("DESC $table-name");
-}
-
-$db->debug();
-```
 
 Introduction
 ---
@@ -194,6 +81,120 @@ $db = new ez_****($settings);
 
 >Note: __****__ is one of **mysqli**, **pgsql**, **sqlsrv**, **sqlite3**, or **Pdo**.
 
+Quick Examples
+---
+
+Note: In all these examples no other code is required other than including:
+
+either ***for version 3.x***
+
+    require 'ez_sql_loader.php';
+
+or ***for version 4.x***
+
+    // composer is required for version 4
+    require 'vendor/autoload.php';
+
+___Example 1 - get_results()___
+
+```php
+// Select multiple records from the database and print them out..
+$users = $db->get_results("SELECT name, email FROM users");
+foreach ( $users as $user )
+{
+ // Access data using object syntax
+ echo $user->name;
+ echo $user->email;
+}
+```
+
+___Example 2 - get_row()___
+
+```php
+// Get one row from the database and print it out..
+$user = $db->get_row("SELECT name,email FROM users WHERE id = 2");
+
+echo $user->name;
+echo $user->email;
+```
+
+___Example 3 - get_var()___
+
+```php
+// Get one variable from the database and print it out..
+$var = $db->get_var("SELECT count(\*) FROM users");
+
+echo $var;
+```
+
+___Example 4 - Insert query()___
+
+```php
+// Insert into the database
+$db->query("INSERT INTO users (id, name, email) VALUES (NULL,'justin','jv@foo.com')");
+```
+
+___Example 5 - Update query()___
+
+```php
+// Update the database
+$db->query("UPDATE users SET name = 'Justin' WHERE id = 2)");
+```
+
+___Example 6 - debug()___
+
+```php
+// Display last query and all associated results
+$db->debugOn();
+$db->debug();
+```
+
+___Example 7 - varDump()___
+
+```php
+// Display the structure and contents of any result(s) .. or any variable
+$results = $db->get_results("SELECT name, email FROM users");
+
+$db->varDump($results);
+```
+
+___Example 8 - get_col()___
+
+```php
+// Get 'one column' (based on column index) and print it out..
+$names = $db->get_col("SELECT name,email FROM users", 0)
+
+foreach ( $names as $name ) 
+{
+ echo $name;
+}
+```
+
+___Example 9 - get_col() in foreach___
+
+```php
+// Same as above ‘but quicker’
+foreach ( $db->get_col("SELECT name,email FROM users", 0) as $name )
+{
+ echo $name;
+}
+```
+
+___Example 10 - Print full schema___
+
+```php
+// Map out the full schema of any given database and print it out..
+$db->select("my_database");
+
+foreach ( $db->get_col("SHOW TABLES",0) as $table-name )
+{
+ $db->debug();
+ $db->get_results("DESC $table-name");
+}
+
+$db->debug();
+```
+
 **ezsql** functions
 ---
 
@@ -208,6 +209,10 @@ $db = new ez_****($settings);
 **$db->query** -- send a query to the database (and if any results, cache them)
 
 **$db->debug** -- print last sql query and returned results (if any)
+
+**$db->debugOn** -- turns the debug echo on to use the `$db->debug()` method
+
+**$db->debugOff** -- turns the debug echo off disabling the `$db->debug()` method
 
 **$db->vardump** -- print the contents and structure of any variable
 
@@ -246,7 +251,10 @@ $db = new ez_****($settings);
 
 **$db->cache-timeout –** Number in hours (see mysql/disk-cache-example.php)
 
-____db = new db____
+## Detailed Examples
+
+### db = new db
+---
 
 __$db = new db__ -- Initiate new db object. Connect to a database server. Select a database.
 
@@ -258,7 +266,7 @@ Does three things. (1) Initiates a new db object. (2) Connects to a database ser
 
 _Note: For the sake of efficiency it is recommended that you only run one instance of the **db** object and use **$db->select** to switch between different databases on the same server connection._
 
-Example
+___Example___
 
 ```php
  // Initiate new database object..
@@ -275,7 +283,8 @@ $db2 = new db(”user-name”, ”user-password”, ”database-name”, “data
  $db2->debug();
  ```
 
-__$db->select__ - for **mysql** only.
+### $db->select - for **mysql** only.
+---
 
 ___$db->select___ -- select a new database to work with
 
@@ -285,7 +294,7 @@ bool **$db->select**(string database name)
 
 **$db->select**() selects a new database to work with using the current database connection as created with **$db = new db**.
 
-Example
+___Example___
 
 ```php
  // Get a users name from the user’s database (as initiated with $db = new db)..
@@ -301,7 +310,8 @@ $total-hours = $db->get_var(“SELECT sum(time-logged-in) FROM user-stats WHERE 
 $db->select(“users”);
 ```
 
-____$db->query____
+### $db->query
+---
 
 __$db->query__ -- send a query to the database (and if any results, cache them)
 
@@ -311,21 +321,21 @@ bool **$db->query**(string query)
 
 **$db->query**() sends a query to the currently selected database. It should be noted that you can send any type of query to the database using this command. If there are any results generated they will be stored and can be accessed by any **ezsql** function as long as you use a null query. If there are results returned the function will return **true** if no results the return will be **false**
 
-Example 1
+___Example 1___
 
 ```php
  // Insert a new user into the database..
 $db->query(“INSERT INTO users (id,name) VALUES (1, ’Amy’)”);
 ```
 
-Example 2
+___Example 2___
 
 ```php
  // Update user into the database..
 $db->query(“UPDATE users SET name = ‘Tyson’ WHERE id = 1”);
 ```
 
-Example 3
+___Example 3___
 
 ```php
  // Query to get full user list..
@@ -338,7 +348,8 @@ $user->details = $db->get->row(null, OBJECT, 1);
 $db->varDump($user->details);
 ```
 
-**$db->get_var**
+### $db->get_var
+---
 
 $db->get_var -- get one variable, from one row, from the database (or previously cached results)
 
@@ -348,14 +359,14 @@ var **$db->get_var**(string query / null [,int column offset[, int row offset])
 
 **$db->get_var**() gets one single variable from the database or previously cached results. This function is very useful for evaluating query results within logic statements such as **if** or **switch**. If the query generates more than one row the first row will always be used by default. If the query generates more than one column the leftmost column will always be used by default. Even so, the full results set will be available within the array $db->last-results should you wish to use them.
 
-Example 1
+___Example 1___
 
 ```php
  // Get total number of users from the database..
 $num-users = $db->get_var(“SELECT count(\*) FROM users”) ;
 ```
 
-Example 2
+___Example 2___
 
 ```php
  // Get a users email from the second row of results (note: col 1, row 1 [starts at 0])..
@@ -369,7 +380,7 @@ $user = $db->get_row(null,OBJECT,1);
  echo $user->email;
 ```
 
-Example 3
+___Example 3___
 
 ```php
  // Find out how many users there are called Amy..
@@ -384,7 +395,7 @@ echo “There are no users called Amy.”;
 }
 ```
 
-Example 4
+___Example 4___
 
 ```php
  // Match a password from a submitted from a form with a password stored in the DB
@@ -398,7 +409,8 @@ echo “Bad password or Bad user ID”;
 }
 ```
 
-**$db->get_row**
+### $db->get_row
+---
 
 $db->get_row -- get one row from the database (or previously cached results)
 
@@ -408,7 +420,7 @@ object **$db->get_row**(string query / null [, OBJECT / ARRAY-A / ARRAY-N [, int
 
 **$db->get_row**() gets a single row from the database or cached results. If the query returns more than one row and no row offset is supplied the first row within the results set will be returned by default. Even so, the full results will be cached should you wish to use them with another **ezsql** query.
 
-Example 1
+___Example 1___
 
 ```php
  // Get a users name and email from the database and extract it into an object called user..
@@ -421,7 +433,7 @@ $user = $db->get_row(“SELECT name,email FROM users WHERE id = 22”) ;
   Amy has the email of amy@foo.com
 ```
 
-Example 2
+___Example 2___
 
 ```php
 // Get users name and date joined as associative array
@@ -436,7 +448,7 @@ Example 2
   Amy joined us on 05/02/01
 ```
 
-Example 3
+___Example 3___
 
 ```php
  // Get second row of cached results.
@@ -449,7 +461,7 @@ Example 3
   Tyson joined us on 05/02/02
 ```
 
-Example 4
+___Example 4___
 
 ```php
  // Get one row as a numerical array..
@@ -471,15 +483,17 @@ Example 4
   3 123 Foo Road
 ```
 
-**$db->get_results**
+### $db->get_results
+---
+
 $db->get_results – get multiple row result set from the database (or previously cached results)
 
 **Description**
 array **$db->get_results**(string query / null [, OBJECT / ARRAY-A / ARRAY-N ] )
 
-**$db->get_row**() gets multiple rows of results from the database based on _query_ and returns them as a multi dimensional array. Each element of the array contains one row of results and can be specified to be either an object, associative array or numerical array. If no results are found then the function returns false enabling you to use the function within logic statements such as **if.**
+**$db->get_results**() gets multiple rows of results from the database based on _query_ and returns them as a multi dimensional array. Each element of the array contains one row of results and can be specified to be either an object, associative array or numerical array. If no results are found then the function returns false enabling you to use the function within logic statements such as **if.**
 
-Example 1 – Return results as objects (default)
+___Example 1 – Return results as objects (default)___
 
 Returning results as an object is the quickest way to get and display results. It is also useful that you are able to put $object->var syntax directly inside print statements without having to worry about causing php parsing errors.
 
@@ -503,7 +517,8 @@ echo “No users found.”;
   Tyson - tyson@hotmail.com
  ```
 
-Example 2 – Return results as associative array
+___Example 2 – Return results as associative array___
+
 Returning results as an associative array is useful if you would like dynamic access to column names. Here is an example.
 
 ```php
@@ -539,7 +554,8 @@ Output:
  Name: Jasmine
 ```
 
-Example 3 – Return results as numerical array
+___Example 3 – Return results as numerical array___
+
 Returning results as a numerical array is useful if you are using completely dynamic queries with varying column names but still need a way to get a handle on the results. Here is an example of this concept in use. Imagine that this script was responding to a form with $type being submitted as either ‘fish’ or ‘dog’.
 
 ```php
@@ -568,7 +584,8 @@ Note: The dynamic query would be look like one of the following...
 It would be easy to see which it was by using $db->debug(); after the dynamic query call.
 ```
 
-**$db->debug**
+### $db->debug
+---
 
 $db->debug – print last sql query and returned results (if any)
 
@@ -580,7 +597,7 @@ Note: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to work
 
 **$db->debug**() prints last sql query and its results (if any)
 
-Example 1
+___Example 1___
 If you need to know what your last query was and what the returned results are here is how you do it.
 
 ```php
@@ -591,7 +608,8 @@ $users = $db->get_results(“SELECT name, email FROM users”);
 $db->debug();
 ```
 
-**$db->vardump**
+### $db->vardump
+---
 
 $db->vardump – print the contents and structure of any variable
 
@@ -601,7 +619,8 @@ $db->vardump – print the contents and structure of any variable
 
 **$db->vardump**() prints the contents and structure of any variable. It does not matter what the structure is be it an object, associative array or numerical array.
 
-Example 1
+___Example 1___
+
 If you need to know what value and structure any of your results variables are here is how you do it.
 
 ```php
@@ -612,7 +631,7 @@ $users = $db->get_results(“SELECT name, email FROM users”);
 $db->vardump($users);
 ```
 
-**$db->get_col**
+### $db->get_col
 
 $db->get_col – get one column from query (or previously cached results) based on column offset
 
@@ -622,7 +641,7 @@ $db->get_col – get one column from query (or previously cached results) based 
 
 **$db->get_col**() extracts one column as one dimensional array based on a column offset. If no offset is supplied the offset will defualt to column 0. I.E the first column. If a null query is supplied the previous query results are used.
 
-Example 1
+___Example 1___
 
 ```php
  // Extract list of products and print them out at the same time..
@@ -632,7 +651,7 @@ foreach ( $db->get_col(“SELECT product FROM product-list”) as $product
 }
 ```
 
-Example 2 – Working with cached results
+___Example 2 – Working with cached results___
 
 ```php
  // Extract results into the array $users..
@@ -648,7 +667,8 @@ foreach ( $db->get_col(null, $last-col-num) as $last-col )
 }
 ```
 
-**$db->get_col-info**
+### $db->get_col-info
+---
 
 $db->get_col-info - get information about one or all columns such as column name or type
 
@@ -709,7 +729,7 @@ Available Info-Types
 **SQLite**
 
 · name - column name
-Example 1
+___Example 1___
 
 ```php
  // Extract results into the array $users..
@@ -727,7 +747,7 @@ foreach ( $db->get_col-info(“name”)  as $name )
   email
 ```
 
-Example 2
+___Example 2___
 
 ```php
  // Extract results into the array $users..
@@ -737,7 +757,8 @@ $users = $db->get_results(“SELECT id, name, email FROM users”);
  $db->vardump($db->col-info);
 ```
 
-**$db->hide-errors**
+### $db->hide-errors
+---
 
 $db->hide-errors – turn **ezsql** error output to browser off
 
@@ -767,7 +788,7 @@ $EZSQL-ERROR[2] = Array
   [error-str] => You have an error in your SQL syntax near ‘THIRD BAD QUERY' at line 1
 )
 
-Example 1
+___Example 1___
 
 ```php
  // Using a custom error function
@@ -789,7 +810,8 @@ if ( $EZSQL-ERROR )
 }
 ```
 
-**$db->show_errors**
+### $db->show_errors
+---
 
 $db->show_errors – turn **ezsql** error output to browser on
 
@@ -799,7 +821,8 @@ $db->show_errors – turn **ezsql** error output to browser on
 
 **$db->show_errors**() turns **ezsql** error output to the browser on. If you have not used the function $db->hide-errors this function (show-errors) will have no effect.
 
-**$db->escape**
+### $db->escape
+---
 
 $db->escape – Format a string correctly in order to stop accidental mal formed queries under all PHP conditions.
 
@@ -809,7 +832,7 @@ $db->escape – Format a string correctly in order to stop accidental mal formed
 
 **$db->escape**() makes any string safe to use as a value in a query under all PHP conditions. I.E. if magic quotes are turned on or off. Note: Should not be used by itself to guard against SQL injection attacks. The purpose of this function is to stop accidental mal formed queries.
 
-Example 1
+___Example 1___
 
 ```php
  // Escape and assign the value..
@@ -819,7 +842,7 @@ Example 1
 $db->query(“INSERT INTO pages (title) VALUES (’$title’)”) ;
 ```
 
-Example 2
+___Example 2___
 
 ```php
  // Assign the value..
@@ -829,7 +852,8 @@ Example 2
 $db->query(“INSERT INTO pages (title) VALUES (’”. $db->escape($title).”’)”) ;
 ```
 
-Disk Caching
+### Disk Caching
+---
 
 **ezsql** has the ability to cache your queries which can make dynamic sites run much faster.
 
