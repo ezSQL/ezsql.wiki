@@ -574,7 +574,7 @@ $db->debug – print last sql query and returned results (if any)
 
 **Description**
 
-Note: Requires `$db->setDebug_Echo_Is_On(true);` to work
+Note: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to work
 
 **$db->debug**(void)
 
