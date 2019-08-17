@@ -1,5 +1,3 @@
-[About ezsql](https://github.com/ezSQL/ezsql/wiki/Documentation#about-ezsql)
-
 [Introduction](https://github.com/ezSQL/ezsql/wiki/Documentation#introduction)
 
 [Installation and Usage](https://github.com/ezSQL/ezsql/wiki/Documentation#installation-and-usage)
