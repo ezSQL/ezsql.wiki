@@ -214,36 +214,40 @@ $db->debug();
 **ezsql** variables
 ---
 
-**$db->num-rows** – Number of rows that were returned (by the database) for the last query (if any)
+**$db->getNum_Rows** – Number of rows that were returned (by the database) for the last query (if any)
 
-**$db->insert-id** -- ID generated from the AUTO-INCRIMENT of the previous INSERT operation (if any)
+**$db->getInsert_Id** -- ID generated from the AUTO-INCRIMENT of the previous INSERT operation (if any)
 
 **$db->rows-affected** -- Number of rows affected (in the database) by the last INSERT, UPDATE or DELETE (if any)
 
-**$db->num-queries** -- Keeps track of exactly how many 'real' (not cached) queries were executed during the lifetime of the current script
+**$db->getNum_Queries** -- Keeps track of exactly how many 'real' (not cached) queries were executed during the lifetime of the current script
 
-**$db->debug-all** – If set to true (i.e. $db->debug-all = true;) Then it will print out ALL queries and ALL results of your script.
+**$db->getDebug_All** –- Will print out ALL queries and ALL results of your script.
 
-**$db->cache-dir –** Path to mySQL caching dir.
+**$db->getCache_Dir** -- Path to mySQL caching dir.
 
-**$db->cache-queries –** Boolean flag (see mysql/disk-cache-example.php)
+**$db->getCache_Queries** -- Boolean flag (see mysql/disk-cache-example.php)
 
-**$db->cache-inserts –** Boolean flag (see mysql/disk-cache-example.php)
+**$db->getCache_Inserts** -- Boolean flag (see mysql/disk-cache-example.php)
 
-**$db->use-disk-cache –** Boolean flag (see mysql/disk-cache-example.php)
+**$db->getUse_Disk_Cache** -- Boolean flag (see mysql/disk-cache-example.php)
 
-**$db->cache-timeout –** Number in hours (see mysql/disk-cache-example.php)
+**$db->getCache_Timeout** -- Number in hours (see mysql/disk-cache-example.php)
 
 ## Detailed Examples
 
 ### db = new db
 ---
 
-__$db = new db__ -- Initiate new db object. Connect to a database server. Select a database.
-
 ____Description____
 
-**$db = new db**(string username, string password, string database name, string database host)
+__$db = new db__ -- Initiate new db object. Connect to a database server. Select a database.
+
+```php
+$db = new db(string username, string password, string database name, string database host)
+```
+
+____Overview____
 
 Does three things. (1) Initiates a new db object. (2) Connects to a database server. (3) Selects a database. You can also re-submit this command if you would like to initiate a second db object. This is interesting because you can run two concurrent database connections at the same time. You can even connect to two different servers at the same time if you want to.
 
@@ -574,7 +578,7 @@ $db->debug – print last sql query and returned results (if any)
 
 **Description**
 
-_Note: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to echo out on the page
+_**Note**: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to echo out on the page_
 
 **$db->debug**(void)
 
@@ -741,7 +745,7 @@ $users = $db->get_results(“SELECT id, name, email FROM users”);
  $db->vardump($db->col-info);
 ```
 
-### $db->hide-errors
+### $db->hide_errors
 ---
 
 $db->hide_errors – turn **ezsql** error output to browser off
