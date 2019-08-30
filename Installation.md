@@ -126,3 +126,32 @@ require 'ez_sql_loader.php'; // Require path to where you extracted your ezSQL v
 $db = new ezSQL_****(user, password, database, or, other settings);
 ```
 >Note: __****__ is one of **mysqli**, **pgsql**, **sqlsrv**, **sqlite3**, or **pdo**.
+
+## Version 2.x
+> **Note:** Version 2 is barely supported. Some of the documentation still references part of it though so here are some notes.
+
+$db = new db -- Initiate new db object. Connect to a database server. Select a database.
+```php
+$db = new db(string username, string password, string database name, string database host)
+```
+
+Does three things. (1) Initiates a new db object. (2) Connects to a database server. (3) Selects a database. You can also re-submit this command if you would like to initiate a second db object. This is interesting because you can run two concurrent database connections at the same time. You can even connect to two different servers at the same time if you want to.
+
+_Note: For the sake of efficiency it is recommended that you only run one instance of the **db** object and use **$db->select** to switch between different databases on the same server connection._
+
+_**Example**_
+```php
+<?php
+// Initiate new database object.
+$db2 = new db(”user-name”, ”user-password”, ”database-name”, “database-host”); // version 2 and 3
+
+// Perform some kind of query..
+$other_db_tables = $db2->get_results(“SHOW TABLES”);
+
+// You can still query the database you were already connected to..
+$existing_connection_tables = $db->get_results(“SHOW TABLES”);
+
+// Print the results from both of these queries..
+$db->debug();
+$db2->debug();
+```
