@@ -62,7 +62,7 @@ $db->query("INSERT INTO users (id, name, email) VALUES (NULL,'justin','jv@foo.co
 $db->query("UPDATE users SET name = 'Justin' WHERE id = 2)");
 ```
 
-## Example 6 - debug()
+## Example 6 - [debug()](https://github.com/ezSQL/ezsql/wiki/Troubleshooting#debug-void-)
 
 ```php
 // Display last query and all associated results
@@ -70,7 +70,7 @@ $db->debugOn();
 $db->debug();
 ```
 
-## Example 7 - varDump()
+## Example 7 - [varDump()](https://github.com/ezSQL/ezsql/wiki/Troubleshooting#vardump-var-)
 
 ```php
 // Display the structure and contents of any result(s) .. or any variable
