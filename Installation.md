@@ -1,5 +1,7 @@
 # Installation of ezSQL
-The following instructions outlines how to get started with ezSQL. From here it is recommended to check out the [detailed examples](https://github.com/ezSQL/ezsql/wiki/Documentation#detailed-examples).
+The following instructions outlines how to get started with ezSQL.
+
+From here it is recommended to check out the [quick examples](https://github.com/ezSQL/ezsql/wiki/Quick-Examples), or if you want more details the [detailed examples](https://github.com/ezSQL/ezsql/wiki/Documentation#detailed-examples) in the documentation.
 
 ## Version 4.x (latest)
 >**Note:** Composer is required for version 4. Head to the [composer website](https://getcomposer.org/doc/00-intro.md) if you don't already have it installed.
