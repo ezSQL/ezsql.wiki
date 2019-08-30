@@ -1,6 +1,10 @@
-Welcome to the ezsql wiki!
+# Welcome to the ezSQL wiki!
 
-Click any of the links in the sidebar to view the documentation, or else head to the [documentation page](https://github.com/ezSQL/ezsql/wiki/Documentation)
+To learn about ezSQL, please check out the [quick examples](https://github.com/ezSQL/ezsql/wiki/Quick-Examples), or else head to the [documentation page](https://github.com/ezSQL/ezsql/wiki/Documentation)
+
+If you're having trouble getting ezSQL to work, [read the troubleshooting guide](https://github.com/ezSQL/ezsql/wiki/Troubleshooting).
+
+To report bugs in ezSQL, use the [issue tracker](https://github.com/ezSQL/ezsql/issues) and please include code to reproduce your problem. You can always ask questions on stackoverflow.com and tag them with `ezsql`, but please search SO first as there are many, many questions answered already, and chances are your question may have been asked before.
 
 __About ezsql__
 -----
