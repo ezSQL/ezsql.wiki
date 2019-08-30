@@ -65,6 +65,8 @@ coming soon...
 #### Old Methods
 **$db->select** -- select a new database to work with
 
+>Information about the following methods have been moved to the [Troubleshooting page](https://github.com/ezSQL/ezsql/wiki/Troubleshooting): $db->debug, $db->debugOn, $db->debugOff, $db->varDump, $db->hide_errors, $db->show_errors
+
 ## Detailed Documentation
 
 ### $db->select - for **mysql** only.
@@ -368,29 +370,6 @@ Note: The dynamic query would be look like one of the following...
 It would be easy to see which it was by using $db->debug(); after the dynamic query call.
 ```
 
-### $db->vardump
----
-
-$db->vardump – print the contents and structure of any variable
-
-**Description**
-
-**$db->vardump**(void)
-
-**$db->vardump**() prints the contents and structure of any variable. It does not matter what the structure is be it an object, associative array or numerical array.
-
-___Example 1___
-
-If you need to know what value and structure any of your results variables are here is how you do it.
-
-```php
- // Extract results into the array $users..
-$users = $db->get_results(“SELECT name, email FROM users”);
-
-// View the contents and structure of $users
-$db->vardump($users);
-```
-
 ### $db->get_col
 ---
 
@@ -517,70 +496,6 @@ $users = $db->get_results(“SELECT id, name, email FROM users”);
  // View all meta information for all columns..
  $db->vardump($db->col-info);
 ```
-
-### $db->hide_errors
----
-
-$db->hide_errors – turn **ezsql** error output to browser off
-
-**Description**
-
-**$db->hide_errors**( void )
-
-**$db->hide_errors**() stops error output from being printed to the web client. If you would like to stop error output but still be able to trap errors for debugging or for your own error output function you can make use of the global error array $EZSQL-ERROR.
-
-**_Note:_** _If there were no errors then the global error array $EZSQL-ERROR will evaluate to false. If there were one or more errors then it will have the following structure. Errors are added to the array in order of being called._
-
-$EZSQL-ERROR[0] = Array
-(
-  [query] => SOME BAD QUERY
-  [error-str] => You have an error in your SQL syntax near ‘SOME BAD QUERY' at line 1
-)
-
-$EZSQL-ERROR[1] = Array
-(
-  [query] => ANOTHER BAD QUERY
-  [error-str] => You have an error in your SQL syntax near ‘ANOTHER BAD QUERY' at line 1
-)
-
-$EZSQL-ERROR[2] = Array
-(
-  [query] => THIRD BAD QUERY
-  [error-str] => You have an error in your SQL syntax near ‘THIRD BAD QUERY' at line 1
-)
-
-___Example 1___
-
-```php
- // Using a custom error function
-$db->hide_errors();
-
-// Make a silly query that will produce an error
-$db->query(“INSERT INTO my-table A BAD QUERY THAT GENERATES AN ERROR”);
-
-// And another one, for good measure
-$db->query(“ANOTHER BAD QUERY THAT GENERATES AN ERROR”);
-
-// If the global error array exists at all then we know there was 1 or more **ezsql** errors..
-if ( $EZSQL-ERROR )
-{
- // View the errors
- $db->vardump($EZSQL-ERROR);
-} else {
- echo “No Errors”;
-}
-```
-
-### $db->show_errors
----
-
-$db->show_errors – turn **ezsql** error output to browser on
-
-**Description**
-
-**$db->show_errors**( void )
-
-**$db->show_errors**() turns **ezsql** error output to the browser on. If you have not used the function $db->hide-errors this function (show-errors) will have no effect.
 
 ### $db->escape
 ---
