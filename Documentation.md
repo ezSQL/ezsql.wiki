@@ -1,5 +1,4 @@
-Introduction
----
+# Documentation Introduction
 
 When working with databases most of the time you will want to do one of four types of basic operations.
 
@@ -8,117 +7,65 @@ When working with databases most of the time you will want to do one of four typ
 3. _Get a single row from the database_
 4. _Get a list of results from the database_
 
-**ezsql** wraps up these four basic actions into four very easy to use functions.
+**ezSQL** wraps up these four basic actions into four very easy to use functions.
 
 - bool: **`$db->query`**(query)
 - var: **`$db->get_var`**(query)
 - mixed: **`$db->get_row`**(query)
 - mixed: **`$db->get_results`**(query)
 
-With **ezsql** these four functions are all you will need 99.9% of the time. Of course there are also some other useful functions but we will get into those later.
+With **ezSQL** these four functions are all you will need 99.9% of the time. Of course, there are also some other useful functions but we will get into those later.
 
 **_Important Note:_** _If you use **ezsql** inside a function you write, you will need to put **global $db;** at the top._
 >In version 3 and higher there are global functions available to retrieve the object. **`getInstance()`**, **`tagInstance`**(getTagCreated)
+---
+If you need more help, try reading these articles:
+- https://wpshout.com/introduction-to-wpdb-why-not/ (What $wpdb Is, and Why I Try Not To Use It - _December 1, 2015_)
+- https://wpreset.com/customize-wpdb-class/ (How to Customize the wpdb Class and Add New Methods - _July 10, 2018_)
+- https://codex.wordpress.org/Class_Reference/wpdb (WordPress Codex - Class Reference/wpdb)
 
-Need more help, try reading these articles: https://wpshout.com/introduction-to-wpdb-why-not/, https://wpreset.com/customize-wpdb-class/, and https://codex.wordpress.org/Class_Reference/wpdb. 
-
-Any articles referencing WordPress database engine is an good source of what kind of ecosystem can be built with the flexible of what this library provides. However, the ease of use and process this library initially fostered, spread to other areas, leading to hard to follow, and bad coding habits by today's standards.
+Any articles referencing WordPress database engine is a good source of what kind of ecosystem can be built with the flexibility of what this library provides. However, the ease of use and process this library initially fostered, spread to other areas, leading to hard to follow, and bad coding habits by today's standards.
 
 Version 4 of this library attempts to, beside all the additional features, _remove some bad coding styles_, _bring the library to modern coding practices of which_, _follow proper __OOP__ and be __PSR__ compliant_. 
 
-This version further break things introduced in version 3 that broke version 2.1.7. See [CHANGE LOG](https://github.com/ezsql/ezsql/CHANGELOG.md)
+This version further break things introduced in version 3 that broke version 2.1.7.
 
-**ezsql** functions
----
+See the [CHANGE LOG](https://github.com/ezsql/ezsql/CHANGELOG.md) for more information.
 
-**$db->get_results** -- get multiple row result set from the database (or previously cached results)
+## ezSQL Methods (functions) Table of Contents
 
-**$db->get_row** -- get one row from the database (or previously cached results)
+Click any of the methods below to be taken to the detailed documentation
 
-**$db->get_col** -- get one column from query (or previously cached results) based on column offset
-
-**$db->get_var** -- get one variable, from one row, from the database (or previously cached results)
+#### Basic Actions
 
 **$db->query** -- send a query to the database (and if any results, cache them)
 
-**$db->debug** -- print last sql query and returned results (if any)
+**$db->get_var** -- get one variable, from one row, from the database (or previously cached results)
 
-**$db->debugOn** -- turns the debug echo on to use the `$db->debug()` method
+**$db->get_row** -- get one row from the database (or previously cached results)
 
-**$db->debugOff** -- turns the debug echo off disabling the `$db->debug()` method
+**$db->get_results** -- get multiple row result set from the database (or previously cached results)
 
-**$db->vardump** -- print the contents and structure of any variable
-
-**$db->select** -- select a new database to work with
+**$db->get_col** -- get one column from query (or previously cached results) based on column offset
 
 **$db->get_col_info** -- get information about one or all columns such as column name or type
 
-**$db->hide_errors** -- turn **ezsql** error output to browser off
+#### General Methods
 
-**$db->show_errors** -- turn **ezsql** error output to browser on
+coming soon...
+
+#### Shortcut Table Methods
+
+coming soon...
+
+#### Shortcut SQL Methods
 
 **$db->escape** -- Format a string correctly to stop accidental mal formed queries under all PHP conditions
 
-**$db = new db** -- Initiate new db object.
+#### Old Methods
+**$db->select** -- select a new database to work with
 
-**ezsql** variables
----
-
-**$db->getNum_Rows** – Number of rows that were returned (by the database) for the last query (if any)
-
-**$db->getInsert_Id** -- ID generated from the AUTO-INCRIMENT of the previous INSERT operation (if any)
-
-**$db->rows-affected** -- Number of rows affected (in the database) by the last INSERT, UPDATE or DELETE (if any)
-
-**$db->getNum_Queries** -- Keeps track of exactly how many 'real' (not cached) queries were executed during the lifetime of the current script
-
-**$db->getDebug_All** –- Will print out ALL queries and ALL results of your script.
-
-**$db->getCache_Dir** -- Path to mySQL caching dir.
-
-**$db->getCache_Queries** -- Boolean flag (see mysql/disk-cache-example.php)
-
-**$db->getCache_Inserts** -- Boolean flag (see mysql/disk-cache-example.php)
-
-**$db->getUse_Disk_Cache** -- Boolean flag (see mysql/disk-cache-example.php)
-
-**$db->getCache_Timeout** -- Number in hours (see mysql/disk-cache-example.php)
-
-## Detailed Examples
-
-### db = new db
----
-
-____Description____
-
-__$db = new db__ -- Initiate new db object. Connect to a database server. Select a database.
-
-```php
-$db = new db(string username, string password, string database name, string database host)
-```
-
-____Overview____
-
-Does three things. (1) Initiates a new db object. (2) Connects to a database server. (3) Selects a database. You can also re-submit this command if you would like to initiate a second db object. This is interesting because you can run two concurrent database connections at the same time. You can even connect to two different servers at the same time if you want to.
-
-_Note: For the sake of efficiency it is recommended that you only run one instance of the **db** object and use **$db->select** to switch between different databases on the same server connection._
-
-___Example___
-
-```php
- // Initiate new database object..
-$db2 = new db(”user-name”, ”user-password”, ”database-name”, “database-host”); // version 2 and 3
-
- // Perform some kind of query..
- $other_db_tables = $db2->get_results(“SHOW TABLES”);
-
- // You can still query the database you were already connected to..
- $existing_connection_tables = $db->get_results(“SHOW TABLES”);
-
- // Print the results from both of these queries..
- $db->debug();
- $db2->debug();
- ```
+## Detailed Documentation
 
 ### $db->select - for **mysql** only.
 ---
@@ -419,30 +366,6 @@ Note: The dynamic query would be look like one of the following...
 · SELECT num-legs FROM dogs
 
 It would be easy to see which it was by using $db->debug(); after the dynamic query call.
-```
-
-### $db->debug
----
-
-$db->debug – print last sql query and returned results (if any)
-
-**Description**
-
-_**Note**: Requires `$db->debugOn();` or `$db->setDebug_Echo_Is_On(true);` to echo out on the page_
-
-**$db->debug**(void)
-
-**$db->debug**() prints last sql query and its results (if any)
-
-___Example 1___
-If you need to know what your last query was and what the returned results are here is how you do it.
-
-```php
- // Extract results into the array $users..
-$users = $db->get_results(“SELECT name, email FROM users”);
-
-// See what just happened!
-$db->debug();
 ```
 
 ### $db->vardump
