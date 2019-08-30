@@ -1,15 +1,15 @@
 [About ezsql](https://github.com/ezSQL/ezsql/wiki#about-ezsql)
-
+---
 [Introduction](https://github.com/ezSQL/ezsql/wiki/Documentation#introduction)
-
-[Installation and Usage](https://github.com/ezSQL/ezsql/wiki/Documentation#installation-and-usage)
-
-[Quick Examples](https://github.com/ezSQL/ezsql/wiki/Documentation#quick-examples)
-
+---
+[Installation and Usage](https://github.com/ezSQL/ezsql/wiki/Installation)
+---
+[Quick Examples](https://github.com/ezSQL/ezsql/wiki/Quick-Examples)
+---
 [ezsql functions](https://github.com/ezSQL/ezsql/wiki/Documentation#ezsql-functions)
-
+---
 [ezsql variables](https://github.com/ezSQL/ezsql/wiki/Documentation#ezsql-variables)
-
+---
 [Detailed Examples](https://github.com/ezSQL/ezsql/wiki/Documentation#detailed-examples)
 
 * [db = new db](https://github.com/ezSQL/ezsql/wiki/Documentation#db--new-db)
