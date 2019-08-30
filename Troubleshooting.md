@@ -84,7 +84,7 @@ $db->debug();
 ```
 ---
 
-### vardump( _$var_ )
+### varDump( _$var_ )
 
 **Description**
 
