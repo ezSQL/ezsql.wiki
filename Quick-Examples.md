@@ -4,14 +4,18 @@ Note: In all these examples no other code is required other than including:
 
 either ***for version 3.x***
 
-    require 'ez_sql_loader.php';
+```php
+require 'ez_sql_loader.php';
+```
 
 or ***for version 4.x***
 
-    // composer is required for version 4
-    require 'vendor/autoload.php';
-
-___Example 1 - get_results()___
+```php
+// composer is required for version 4
+require 'vendor/autoload.php';
+```
+***
+## Example 1 - get_results()
 
 ```php
 // Select multiple records from the database and print them out..
@@ -24,7 +28,7 @@ foreach ( $users as $user )
 }
 ```
 
-___Example 2 - get_row()___
+## Example 2 - get_row()
 
 ```php
 // Get one row from the database and print it out..
@@ -34,7 +38,7 @@ echo $user->name;
 echo $user->email;
 ```
 
-___Example 3 - get_var()___
+## Example 3 - get_var()
 
 ```php
 // Get one variable from the database and print it out..
@@ -43,21 +47,21 @@ $var = $db->get_var("SELECT count(\*) FROM users");
 echo $var;
 ```
 
-___Example 4 - Insert query()___
+## Example 4 - Insert query()
 
 ```php
 // Insert into the database
 $db->query("INSERT INTO users (id, name, email) VALUES (NULL,'justin','jv@foo.com')");
 ```
 
-___Example 5 - Update query()___
+## Example 5 - Update query()
 
 ```php
 // Update the database
 $db->query("UPDATE users SET name = 'Justin' WHERE id = 2)");
 ```
 
-___Example 6 - debug()___
+## Example 6 - debug()
 
 ```php
 // Display last query and all associated results
@@ -65,7 +69,7 @@ $db->debugOn();
 $db->debug();
 ```
 
-___Example 7 - varDump()___
+## Example 7 - varDump()
 
 ```php
 // Display the structure and contents of any result(s) .. or any variable
@@ -74,7 +78,7 @@ $results = $db->get_results("SELECT name, email FROM users");
 $db->varDump($results);
 ```
 
-___Example 8 - get_col()___
+## Example 8 - get_col()
 
 ```php
 // Get 'one column' (based on column index) and print it out..
@@ -86,7 +90,7 @@ foreach ( $names as $name )
 }
 ```
 
-___Example 9 - get_col() in foreach___
+## Example 9 - get_col() in foreach
 
 ```php
 // Same as above ‘but quicker’
@@ -96,7 +100,7 @@ foreach ( $db->get_col("SELECT name,email FROM users", 0) as $name )
 }
 ```
 
-___Example 10 - Print full schema___
+## Example 10 - Print full schema
 
 ```php
 // Map out the full schema of any given database and print it out..
