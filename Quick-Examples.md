@@ -14,6 +14,7 @@ or ***for version 4.x***
 // composer is required for version 4
 require 'vendor/autoload.php';
 ```
+Detailed installation instructions can be found on the [Installation and Usage](https://github.com/ezSQL/ezsql/wiki/Installation) page.
 ***
 ## Example 1 - get_results()
 
