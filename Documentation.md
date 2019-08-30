@@ -28,42 +28,6 @@ Version 4 of this library attempts to, beside all the additional features, _remo
 
 This version further break things introduced in version 3 that broke version 2.1.7. See [CHANGE LOG](https://github.com/ezsql/ezsql/CHANGELOG.md)
 
-____Installation and Usage____
----
-
-
-Either: ***for version 3.x***
-
-    composer require ezsql/ezsql=^3.1.2
-
-```php
-require 'vendor/autoload.php';
-```
-```php
-// Manually download https://github.com/ezSQL/ezSQL/archive/v3.zip and extract.
-require 'ez_sql_loader.php';
-```
-```php
-$db = new ezSQL_****(user, password, database, or, other settings);
-```
-
-Or: ***for version 4.x***
-
-    // composer is required for version 4
-    composer require ezsql/ezsql
-
-```php
-require 'vendor/autoload.php';
-
-$db = Database::initialize('****', [user, password, database, other settings], **optional tag);
-
-// Is same as:
-$setting = new Config('****', [user, password, database, other settings]);
-$db = new ez_****($settings);
-```
-
->Note: __****__ is one of **mysqli**, **pgsql**, **sqlsrv**, **sqlite3**, or **Pdo**.
-
 **ezsql** functions
 ---
 
