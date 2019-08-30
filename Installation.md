@@ -130,7 +130,7 @@ $db = new ezSQL_****(user, password, database, or, other settings);
 ## Version 2.x
 > **Note:** Version 2 is barely supported. Some of the documentation still references part of it though so here are some notes.
 
-$db = new db -- Initiate new db object. Connect to a database server. Select a database.
+**$db = new db** -- Initiate new db object. Connect to a database server. Select a database.
 ```php
 $db = new db(string username, string password, string database name, string database host)
 ```
