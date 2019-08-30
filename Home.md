@@ -1,6 +1,8 @@
 # Welcome to the ezSQL wiki!
 
-To learn about ezSQL, please check out the [quick examples](https://github.com/ezSQL/ezsql/wiki/Quick-Examples), or else head to the [documentation page](https://github.com/ezSQL/ezsql/wiki/Documentation)
+To get started with ezSQL, head over to the [Installation and Usage](https://github.com/ezSQL/ezsql/wiki/Installation) page for detailed instructions.
+
+To learn about how to use ezSQL, please check out the [quick examples](https://github.com/ezSQL/ezsql/wiki/Quick-Examples), or else head to the [documentation page](https://github.com/ezSQL/ezsql/wiki/Documentation)
 
 If you're having trouble getting ezSQL to work, [read the troubleshooting guide](https://github.com/ezSQL/ezsql/wiki/Troubleshooting).
 
