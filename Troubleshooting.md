@@ -1,3 +1,3 @@
-# EzSQL Troubleshooting Guide
+# ezSQL Troubleshooting Guide
 
 coming soon...
