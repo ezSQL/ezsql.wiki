@@ -114,7 +114,7 @@ It does not matter what the structure of the defined variable is, be it an objec
 
 ### hide_errors( _void_ )
 
->**Note:** _There are parts of this methods details that reference some variables that are not found in any version 4 files, so they may not work. This is to be confirmed..._
+>**Note:** This method is no longer supported after version 3.0.x. Please use `debug()` instead.
 
 **Description**
 
@@ -169,6 +169,8 @@ $EZSQL_ERROR = Array (
 ### show_errors( _void_ )
 
 **Description**
+
+>**Note:** This method is no longer supported after version 3.0.x. Please use `debug()` instead.
 
 Running this method will turn the ezSQL error output to the web page back on.
 
