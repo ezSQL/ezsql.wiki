@@ -62,6 +62,8 @@ coming soon...
 
 **$db->escape** -- Format a string correctly to stop accidental mal formed queries under all PHP conditions
 
+_**These can now be found on the dedicated [Shortcut Methods page](https://github.com/ezSQL/ezsql/wiki/Shortcut-Methods).**_
+
 #### Old Methods
 **$db->select** -- select a new database to work with
 
