@@ -4,6 +4,8 @@ Below are some basic troubleshooting guidelines when using ezSQL.
 
 Click any of the methods in the Table of Contents (ToC) below to be taken to the detailed documentation.
 
+Instructions on [how to run a phpunit test](https://github.com/ezSQL/ezsql/wiki/Troubleshooting/_edit#how-to-run-a-phpunit-test) can also be found below.
+
 ## Troubleshooting Methods Table of Contents
 
 **[$db->debug](https://github.com/ezSQL/ezsql/wiki/Troubleshooting/#debug-void-)** -- Prints the last sql query and returned results (if any)
@@ -183,3 +185,26 @@ $db->query(“INSERT INTO my-table A BAD QUERY THAT GENERATES AN ERROR”);
 **Extra Information**
 
 If you have not used the method `$db->hide_errors();` this method (`$db->show_errors();`) will have no effect.
+
+## How to run a PHPUnit test
+
+When reporting an issue you may be asked to run a PHPUnit test. This is a very simple test to run when you know how to run it. Please follow the steps below to run the test.
+
+>**Note:** Detailed instructions on how to setup PHPUnit can be found on the official website at [https://phpunit.de/](https://phpunit.de/getting-started/phpunit-8.html)
+
+_This method assumes you will be running the test with the composer setup._
+
+1. Download a clean copy of ezSQL at [https://github.com/ezSQL/ezsql/releases](https://github.com/ezSQL/ezsql/releases)
+2. Extract the files to their own folder in your web folder (e.g. `C:\xampp\htdocs` if local testing)
+3. Open the folder location you extracted the files into in a command line interface (CLI). Make sure the folder selected is the same folder that the `lib`, `tests`, and `vendor` folders are in.
+4. Open up you database interface (e.g. `PHPMyAdmin`)
+5. Create a database called `ez_test`
+6. Create a user called `ez_test` with the password `ezTest` and give it access and control of the `ez_test` database you just created.
+7. Return to your CLI and run the following commands.
+```bash
+-> composer update
+-> vendor/bin/phpunit
+```
+_If this runs successfully it will generate folder in the same location called `build`_
+
+8. Open the newly generated `build\coverage` folder in your web browser to read the generated report (e.g. `http://localhost/ezsql_master/build/coverage` if your folder is in `C:\xampp\htdocs\ezsql_master\` if local testing)
