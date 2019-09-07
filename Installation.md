@@ -39,7 +39,7 @@ require 'vendor/autoload.php'; // Needed to load composer autoloader
 use ezsql\Database; // Load ezSQL Database Class
 
 // FORMAT - DB_USER, DB_PASSWORD, DB_NAME
-$db = Database::initialize('mysqli', [''ezsql_user', 'ezsql_password123', `ezsql_database`]);
+$db = Database::initialize('mysqli', ['ezsql_user', 'ezsql_password123', 'ezsql_database']);
 ```
 #### 2. PDO MySQL Connection
 ```php
