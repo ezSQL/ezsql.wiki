@@ -56,7 +56,15 @@ coming soon...
 
 #### Shortcut Table Methods
 
-coming soon...
+**[innerJoin](https://github.com/ezSQL/ezsql/wiki/Documentation/#joining)** -- Create an `INNER JOIN` in your SQL query
+
+**[leftJoin](https://github.com/ezSQL/ezsql/wiki/Documentation/#joining)** -- Create a `LEFT JOIN` in your SQL query
+
+**[rightJoin](https://github.com/ezSQL/ezsql/wiki/Documentation/#joining)** -- Create a `RIGHT JOIN` in your SQL query
+
+**[fullJoin](https://github.com/ezSQL/ezsql/wiki/Documentation/#joining)** -- Create a `FULL JOIN` in your SQL query
+
+more coming soon...
 
 #### Shortcut SQL Methods
 
@@ -69,34 +77,9 @@ _**These can now be found on the dedicated [Shortcut Methods page](https://githu
 
 >Information about the following methods have been moved to the [Troubleshooting page](https://github.com/ezSQL/ezsql/wiki/Troubleshooting): $db->debug, $db->debugOn, $db->debugOff, $db->varDump, $db->hide_errors, $db->show_errors
 
-## Detailed Documentation
+# Detailed Documentation
 
-### $db->select - for **mysql** only.
----
-
-___$db->select___ -- select a new database to work with
-
-____Description____
-
-bool **$db->select**(string database name)
-
-**$db->select**() selects a new database to work with using the current database connection as created with **$db = new db**.
-
-___Example___
-
-```php
- // Get a users name from the user’s database (as initiated with $db = new db)..
-$user-name = $db->get_var(“SELECT name FROM users WHERE id = 22”) ;
-
- // Select the database stats..
-$db->select(“stats”);
-
- // Get a users name from the user’s database..
-$total-hours = $db->get_var(“SELECT sum(time-logged-in) FROM user-stats WHERE user = ‘$user-name’”) ;
-
- // Re-select the ‘users’ database to continue working as normal..
-$db->select(“users”);
-```
+## Basic Actions Content
 
 ### $db->query
 ---
@@ -499,16 +482,63 @@ $users = $db->get_results(“SELECT id, name, email FROM users”);
  $db->vardump($db->col-info);
 ```
 
+## General Methods Content
+
+_coming soon..._
+
+## Shortcut Table Methods Content
+
+### joining
+---
+
+_This documentation is covering all 4 `join` types_
+
+___innerJoin___ -- Create an `INNER JOIN` in your SQL query
+
+___leftJoin___ -- Create a `LEFT JOIN` in your SQL query
+
+___rightJoin___ -- Create a `RIGHT JOIN` in your SQL query
+
+___fullJoin___ -- Create a `FULL JOIN` in your SQL query
+
+____Description____
+
+**xxxJoin**( string $leftTable, string $rightTable, string $leftColumn, string $rightColumn, string $tableAs, $condition )
+
+For multiple select joins, combine rows from tables where `on` condition is met
+
+___Example 1___
+
+```php
+ // Create a selecting statement
+ $result = $db->selecting("my_table", "*", leftJoin("my_table", "their_table", "my_table_id", "their_table_my_id"));
+
+ // Will output
+ "SELECT * FROM my_table LEFT JOIN their_table AS their_table ON my_table.my_table_id = their_table.their_table_my_id"
+```
+
+___Example 2___
+
+```php
+ // Create a selecting statement
+ $result = $db->selecting("my_table", "*", leftJoin("my_table", "my_table", "my_table_parent_id", "my_table_id", "parent_table"));
+
+ // Will output
+ "SELECT * FROM my_table LEFT JOIN my_table AS parent_table ON my_table.my_table_parent_id = parent_table.my_table_id"
+```
+
+## Shortcut SQL Methods Content
+
 ### $db->escape
 ---
 
-$db->escape – Format a string correctly in order to stop accidental mal formed queries under all PHP conditions.
+$db->escape – Format a string correctly in order to stop accidental malformed queries under all PHP conditions.
 
 **Description**
 
 **$db->escape**( string )
 
-**$db->escape**() makes any string safe to use as a value in a query under all PHP conditions. I.E. if magic quotes are turned on or off. Note: Should not be used by itself to guard against SQL injection attacks. The purpose of this function is to stop accidental mal formed queries.
+**$db->escape**() makes any string safe to use as a value in a query under all PHP conditions. I.E. if magic quotes are turned on or off. Note: Should not be used by itself to guard against SQL injection attacks. The purpose of this function is to stop accidental malformed queries.
 
 ___Example 1___
 
@@ -528,6 +558,35 @@ ___Example 2___
 
  // Insert in to the DB and escape at the same time..
 $db->query(“INSERT INTO pages (title) VALUES (’”. $db->escape($title).”’)”) ;
+```
+
+## Old Methods Content
+
+### $db->select - for **mysql** only.
+---
+
+___$db->select___ -- select a new database to work with
+
+____Description____
+
+bool **$db->select**(string database name)
+
+**$db->select**() selects a new database to work with using the current database connection as created with **$db = new db**.
+
+___Example___
+
+```php
+ // Get a users name from the user’s database (as initiated with $db = new db)..
+$user-name = $db->get_var(“SELECT name FROM users WHERE id = 22”) ;
+
+ // Select the database stats..
+$db->select(“stats”);
+
+ // Get a users name from the user’s database..
+$total-hours = $db->get_var(“SELECT sum(time-logged-in) FROM user-stats WHERE user = ‘$user-name’”) ;
+
+ // Re-select the ‘users’ database to continue working as normal..
+$db->select(“users”);
 ```
 
 ### Disk Caching
