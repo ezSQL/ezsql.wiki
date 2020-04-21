@@ -4,7 +4,7 @@ Below are some basic troubleshooting guidelines when using ezSQL.
 
 Click any of the methods in the Table of Contents (ToC) below to be taken to the detailed documentation.
 
-Instructions on [how to run a phpunit test](https://github.com/ezSQL/ezsql/wiki/Troubleshooting/_edit#how-to-run-a-phpunit-test) can also be found below.
+Instructions on [how to run a phpunit test](https://github.com/ezSQL/ezsql/wiki/Troubleshooting/#how-to-run-a-phpunit-test) can also be found below.
 
 ## Troubleshooting Methods Table of Contents
 
