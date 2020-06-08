@@ -113,7 +113,7 @@ ___Example 3 Results___
 | jane smith | UK      |
 ```
 
-### grouping (pending)
+### grouping
 ---
 
 __grouping__ -- A standard function that can be used inside the `where()` function
