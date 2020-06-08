@@ -16,7 +16,7 @@ All examples below will be based off an example table as so
 ```
 For more information on connecting, look at the [example connections](https://github.com/ezSQL/ezsql/wiki/Installation#examples-of-connections-with-v4) in the installation section of the wiki
 
-All the examples below were run with [prepare statement support](https://github.com/dpDesignz/ezsql/tree/where-group#example-for-using-prepare-statements-indirectly-with-above-shortcut-sql-methods) on
+All the examples below were run with [prepare statement support](https://github.com/ezSQL/ezsql#example-for-using-prepare-statements-indirectly-with-above-shortcut-sql-methods) on
 
 ## SQL Methods / Functions
 
