@@ -96,21 +96,21 @@ ___Example 1___
 
 ```php
  // Insert a new user into the database..
-$db->query(“INSERT INTO users (id,name) VALUES (1, ’Amy’)”);
+$db->query("INSERT INTO users (id,name) VALUES (1, 'Amy')");
 ```
 
 ___Example 2___
 
 ```php
  // Update user into the database..
-$db->query(“UPDATE users SET name = ‘Tyson’ WHERE id = 1”);
+$db->query("UPDATE users SET name = 'Tyson' WHERE id = 1");
 ```
 
 ___Example 3___
 
 ```php
  // Query to get full user list..
-$db->query(“SELECT name,email FROM users”) ;
+$db->query("SELECT name,email FROM users") ;
 
  // Get the second row from the cached results by using a **null** query..
 $user->details = $db->get->row(null, OBJECT, 1);
@@ -134,14 +134,14 @@ ___Example 1___
 
 ```php
  // Get total number of users from the database..
-$num-users = $db->get_var(“SELECT count(\*) FROM users”) ;
+$num-users = $db->get_var("SELECT count(\*) FROM users") ;
 ```
 
 ___Example 2___
 
 ```php
  // Get a users email from the second row of results (note: col 1, row 1 [starts at 0])..
-$user-email = $db->get_var(“SELECT name, email FROM users”,1,1) ;
+$user-email = $db->get_var("SELECT name, email FROM users",1,1) ;
 
  // Get the full second row from the cached results (row = 1 [starts at 0])..
 $user = $db->get_row(null,OBJECT,1);
@@ -155,14 +155,14 @@ ___Example 3___
 
 ```php
  // Find out how many users there are called Amy..
-if ( $n = $db->get_var(“SELECT count(\*) FROM users WHERE name = ‘Amy’”) ) 
+if ( $n = $db->get_var("SELECT count(\*) FROM users WHERE name = 'Amy'") ) 
 {
  // If there are users then the if clause will evaluate to true. This is useful because
 // we can extract a value from the DB and test it at the same time.
-echo “There are $n users called Amy!”;
+echo "There are $n users called Amy!";
 } else {
 // If there are no users then the if will evaluate to false..
-echo “There are no users called Amy.”;
+echo "There are no users called Amy.";
 }
 ```
 
@@ -170,13 +170,13 @@ ___Example 4___
 
 ```php
  // Match a password from a submitted from a form with a password stored in the DB
-if ( $pwd-from-form == $db->get_var(“SELECT pwd FROM users WHERE name = ‘$name-from-form’”) )
+if ( $pwd-from-form == $db->get_var("SELECT pwd FROM users WHERE name = '$name-from-form'") )
 {
  // Once again we have extracted and evaluated a result at the same time..
-echo “Congratulations you have logged in.”;
+echo "Congratulations you have logged in.";
 } else {
  // If has evaluated to false..
-echo “Bad password or Bad user ID”;
+echo "Bad password or Bad user ID";
 }
 ```
 
@@ -187,7 +187,7 @@ $db->get_row -- get one row from the database (or previously cached results)
 
 **Description**
 
-object **$db->get_row**(string query / null [, OBJECT / ARRAY-A / ARRAY-N [, int row offset]])
+object **$db->get_row**(string query / null [, OBJECT / ARRAY_A / ARRAY_N [, int row offset]])
 
 **$db->get_row**() gets a single row from the database or cached results. If the query returns more than one row and no row offset is supplied the first row within the results set will be returned by default. Even so, the full results will be cached should you wish to use them with another **ezsql** query.
 
@@ -195,10 +195,10 @@ ___Example 1___
 
 ```php
  // Get a users name and email from the database and extract it into an object called user..
-$user = $db->get_row(“SELECT name,email FROM users WHERE id = 22”) ;
+$user = $db->get_row("SELECT name,email FROM users WHERE id = 22") ;
 
  // Output the values..
- echo “$user->name has the email of $user->email”;
+ echo "$user->name has the email of $user->email";
 
  Output:
   Amy has the email of amy@foo.com
@@ -209,11 +209,11 @@ ___Example 2___
 ```php
 // Get users name and date joined as associative array
 // (Note: we must specify the row offset index in order to use the third argument)
- $user = $db->get_row(“SELECT name, UNIX-TIMESTAMP(my-date-joined) as date-joined FROM users WHERE id = 22”,ARRAY-A) ;
+ $user = $db->get_row("SELECT name, UNIX-TIMESTAMP(my-date-joined) as date-joined FROM users WHERE id = 22",ARRAY_A) ;
 
 // Note how the unix-timestamp command is used with **as** this will ensure that the resulting data will be easily
-// accessible via the created object or associative array. In this case $user[‘date-joined’] (object would be $user->date-joined)
- echo $user[‘name’] . “ joined us on ” . date(“m/d/y”,$user[‘date-joined’]);
+// accessible via the created object or associative array. In this case $user['date-joined'] (object would be $user->date-joined)
+ echo $user['name'] . " joined us on " . date("m/d/y",$user['date-joined']);
 
  Output:
   Amy joined us on 05/02/01
@@ -226,7 +226,7 @@ ___Example 3___
  $user = $db->get_row(null,OBJECT,1);
 
  // Note: Row offset starts at 0
- echo “$user->name joined us on ” . date(“m/d/y”,$user->date-joined);
+ echo "$user->name joined us on " . date("m/d/y",$user->date-joined);
 
  Output:
   Tyson joined us on 05/02/02
@@ -236,17 +236,17 @@ ___Example 4___
 
 ```php
  // Get one row as a numerical array..
- $user = $db->get_row(“SELECT name,email,address FROM users WHERE id = 1”,ARRAY-N);
+ $user = $db->get_row("SELECT name,email,address FROM users WHERE id = 1",ARRAY_N);
 
  // Output the results as a table..
- echo “<table>”;
+ echo "<table>";
 
  for ( $i=1; $i <= count($user); $i++ )
  {
-  echo “<tr><td>$i</td><td>$user[$I]</td></tr>”;
+  echo "<tr><td>$i</td><td>$user[$I]</td></tr>";
  }
 
- echo “</table>”;
+ echo "</table>";
 
  Output:
   1 amy
@@ -260,7 +260,7 @@ ___Example 4___
 $db->get_results – get multiple row result set from the database (or previously cached results)
 
 **Description**
-array **$db->get_results**(string query / null [, OBJECT / ARRAY-A / ARRAY-N ] )
+array **$db->get_results**(string query / null [, OBJECT / ARRAY_A / ARRAY_N ] )
 
 **$db->get_results**() gets multiple rows of results from the database based on _query_ and returns them as a multi dimensional array. Each element of the array contains one row of results and can be specified to be either an object, associative array or numerical array. If no results are found then the function returns false enabling you to use the function within logic statements such as **if.**
 
@@ -270,17 +270,17 @@ Returning results as an object is the quickest way to get and display results. I
 
 ```php
  // Extract results into the array $users (and evaluate if there are any results at the same time)..
-if ( $users = $db->get_results(“SELECT name, email FROM users”) )
+if ( $users = $db->get_results("SELECT name, email FROM users") )
 {
  // Loop through the resulting array on the index $users[n]
   foreach ( $users as $user )
   {
  // Access data using column names as associative array keys
-   echo “$user->name - $user->email<br\>”;
+   echo "$user->name - $user->email<br\>";
   }
 } else {
  // If no users were found then **if** evaluates to false..
-echo “No users found.”;
+echo "No users found.";
 }
 
  Output:
@@ -294,7 +294,7 @@ Returning results as an associative array is useful if you would like dynamic ac
 
 ```php
  // Extract results into the array $dogs (and evaluate if there are any results at the same time)..
-if ( $dogs = $db->get_results(“SELECT breed, owner, name FROM dogs”, ARRAY-A) )
+if ( $dogs = $db->get_results("SELECT breed, owner, name FROM dogs", ARRAY_A) )
 {
  // Loop through the resulting array on the index $dogs[n]
   foreach ( $dogs as $dog-detail )
@@ -303,14 +303,14 @@ if ( $dogs = $db->get_results(“SELECT breed, owner, name FROM dogs”, ARRAY-A
    foreach ( $dogs->detail as $key => $val )
    {
  // Access and format data using $key and $val pairs..
-    echo “<b>” . ucfirst($key) . “</b>: $val<br>”;
+    echo "<b>" . ucfirst($key) . "</b>: $val<br>";
    }
  // Do a P between dogs..
-   echo “<p>”;
+   echo "<p>";
   }
 } else {
  // If no users were found then **if** evaluates to false..
-echo “No dogs found.”;
+echo "No dogs found.";
 }
 
 Output:
@@ -327,21 +327,21 @@ Output:
 
 ___Example 3 – Return results as numerical array___
 
-Returning results as a numerical array is useful if you are using completely dynamic queries with varying column names but still need a way to get a handle on the results. Here is an example of this concept in use. Imagine that this script was responding to a form with $type being submitted as either ‘fish’ or ‘dog’.
+Returning results as a numerical array is useful if you are using completely dynamic queries with varying column names but still need a way to get a handle on the results. Here is an example of this concept in use. Imagine that this script was responding to a form with $type being submitted as either 'fish' or 'dog'.
 
 ```php
  // Create an associative array for animal types..
-  $animal = array ( “fish” => “num-fins”, “dog” => “num-legs” );
+  $animal = array ( "fish" => "num-fins", "dog" => "num-legs" );
 
  // Create a dynamic query on the fly..
-  if ( $results = $db->(“SELECT $animal[$type] FROM $type”, ARRAY-N))
+  if ( $results = $db->("SELECT $animal[$type] FROM $type", ARRAY_N))
   {
    foreach ( $results as $result )
    {
-    echo “$result[0]<br>”;
+    echo "$result[0]<br>";
    }
   } else {
-   echo “No $animal\\s!”;
+   echo "No $animal\\s!";
   }
 
 Output:
@@ -370,7 +370,7 @@ ___Example 1___
 
 ```php
  // Extract list of products and print them out at the same time..
-foreach ( $db->get_col(“SELECT product FROM product-list”) as $product
+foreach ( $db->get_col("SELECT product FROM product-list") as $product
 {
  echo $product;
 }
@@ -380,7 +380,7 @@ ___Example 2 – Working with cached results___
 
 ```php
  // Extract results into the array $users..
-$users = $db->get_results(“SELECT \* FROM users”);
+$users = $db->get_results("SELECT \* FROM users");
 
 // Work out how many columns have been selected..
 $last-col-num = $db->num-cols - 1;
@@ -401,7 +401,7 @@ $db->get_col-info - get information about one or all columns such as column name
 
 **$db->get_col_info**(string info-type[, int column offset])
 
-**$db->get_col-info**()returns meta information about one or all columns such as column name or type. If no information type is supplied then the default information type of **name** is used. If no column offset is supplied then a one dimensional array is returned with the information type for ‘all columns’. For access to the full meta information for all columns you can use the cached variable $db->col-info
+**$db->get_col-info**()returns meta information about one or all columns such as column name or type. If no information type is supplied then the default information type of **name** is used. If no column offset is supplied then a one dimensional array is returned with the information type for 'all columns'. For access to the full meta information for all columns you can use the cached variable $db->col-info
 
 Available Info-Types
 
@@ -458,12 +458,12 @@ ___Example 1___
 
 ```php
  // Extract results into the array $users..
-$users = $db->get_results(“SELECT id, name, email FROM users”);
+$users = $db->get_results("SELECT id, name, email FROM users");
 
 // Output the name for each column type
-foreach ( $db->get_col-info(“name”)  as $name )
+foreach ( $db->get_col-info("name")  as $name )
 {
- echo “$name<br>”;
+ echo "$name<br>";
 }
 
  Output:
@@ -476,7 +476,7 @@ ___Example 2___
 
 ```php
  // Extract results into the array $users..
-$users = $db->get_results(“SELECT id, name, email FROM users”);
+$users = $db->get_results("SELECT id, name, email FROM users");
 
  // View all meta information for all columns..
  $db->vardump($db->col-info);
@@ -544,20 +544,20 @@ ___Example 1___
 
 ```php
  // Escape and assign the value..
- $title = $db->escape(“Justin’s and Amy’s Home Page”);
+ $title = $db->escape("Justin's and Amy's Home Page");
 
  // Insert in to the DB..
-$db->query(“INSERT INTO pages (title) VALUES (’$title’)”) ;
+$db->query("INSERT INTO pages (title) VALUES ('$title')") ;
 ```
 
 ___Example 2___
 
 ```php
  // Assign the value..
- $title = “Justin’s and Amy’s Home Page”;
+ $title = "Justin's and Amy's Home Page";
 
  // Insert in to the DB and escape at the same time..
-$db->query(“INSERT INTO pages (title) VALUES (’”. $db->escape($title).”’)”) ;
+$db->query("INSERT INTO pages (title) VALUES ('". $db->escape($title)."')") ;
 ```
 
 ## Old Methods Content
@@ -576,17 +576,17 @@ bool **$db->select**(string database name)
 ___Example___
 
 ```php
- // Get a users name from the user’s database (as initiated with $db = new db)..
-$user-name = $db->get_var(“SELECT name FROM users WHERE id = 22”) ;
+ // Get a users name from the user's database (as initiated with $db = new db)..
+$user-name = $db->get_var("SELECT name FROM users WHERE id = 22") ;
 
  // Select the database stats..
-$db->select(“stats”);
+$db->select("stats");
 
- // Get a users name from the user’s database..
-$total-hours = $db->get_var(“SELECT sum(time-logged-in) FROM user-stats WHERE user = ‘$user-name’”) ;
+ // Get a users name from the user's database..
+$total-hours = $db->get_var("SELECT sum(time-logged-in) FROM user-stats WHERE user = '$user-name'") ;
 
- // Re-select the ‘users’ database to continue working as normal..
-$db->select(“users”);
+ // Re-select the 'users' database to continue working as normal..
+$db->select("users");
 ```
 
 ### Disk Caching
