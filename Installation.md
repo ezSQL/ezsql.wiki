@@ -3,8 +3,8 @@ The following instructions outlines how to get started with ezSQL.
 
 From here it is recommended to check out the [quick examples](https://github.com/ezSQL/ezsql/wiki/Quick-Examples), or if you want more details the [detailed examples](https://github.com/ezSQL/ezsql/wiki/Documentation#detailed-examples) in the documentation.
 
-## Version 4.x
->**Note:** Composer is required for version 4. Head to the [composer website](https://getcomposer.org/doc/00-intro.md) if you don't already have it installed.
+## Version 4.x & 5.x (current)
+>**Note:** Composer is required for version 4/5. Head to the [composer website](https://getcomposer.org/doc/00-intro.md) if you don't already have it installed.
 
     composer require ezsql/ezsql
 
@@ -30,7 +30,7 @@ $db = new ez_****($settings);
 ```
 >Note: __****__ is one of **mysqli**, **pgsql**, **sqlsrv**, **sqlite3**, or **pdo**.
 ---
-### Examples of connections with v4
+### Examples of connections with v4/5
 
 #### 1. MySQLi Connection
 ```php
